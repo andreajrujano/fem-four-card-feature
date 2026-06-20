@@ -1,0 +1,230 @@
+:root {
+    --white: hsl(0, 0%, 100%);
+    --gray-400: hsl(212, 6%, 44%);
+    --gray-500: hsl(234, 12%, 34%);
+    --red: hsl(0, 78%, 62%);
+    --cyan: hsl(180, 62%, 55%);
+    --orange: hsl(34, 97%, 64%);
+    --blue: hsl(212, 86%, 64%);
+
+
+    /* Spacing scale — base 4px unit (Tailwind-aligned) */
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 20px;
+    --space-6: 24px;
+    --space-8: 32px;
+}
+
+/* ================================ START RESET STYLES ========================== */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+
+
+h1, h2, h3, h4, h5, h6 {
+    font-weight: inherit;
+}
+
+img, picture, video, canvas, svg {
+    display: block;
+    max-width: 100%;
+}
+
+input, button, textarea, select {
+    font: inherit;
+}
+
+/* ================================ END RESET STYLES ========================== */
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--white);
+    color: var(--gray-500);
+    -webkit-font-smoothing: antialiased; /* smoother fonts on Mac/iOS */
+    -moz-osx-font-smoothing: grayscale;
+    overflow-wrap: break-word;
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding-top: 56px;
+    padding-bottom: 56px;
+}
+
+.hero-header {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    max-width: clamp(19.75rem, 6.4rem + 56.99vw, 33.75rem);
+    text-align: center;
+    vertical-align: text-top;
+}
+
+.hero-header__title {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: clamp(1.5rem, 1.02rem + 2.04vw, 2rem);
+    line-height: 1.4;
+    letter-spacing: 0.25px;
+}
+
+.hero-header__title--light {
+    font-weight: 200; /* Extralight */
+}
+
+.hero-header__title--bold {
+    font-weight: 600; /* Semi bold */
+}
+
+.hero-header__description {
+    letter-spacing: 0.1px;
+    line-height: 1.4;
+    font-size: 0.9375rem;
+    font-weight: 400; /* Regular */
+}
+
+
+
+.card-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    margin-top: 3.75rem
+}
+
+.card {
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    background-color: var(--white);
+    border-radius: 0.5rem;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+    max-height: 250px;
+}
+
+.card-header {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-width: 250px;
+}
+
+.card__title {
+    letter-spacing: 0;
+    line-height: 1.35;
+    font-size: 1.25rem;
+    font-weight: 600; /* Semi bold */
+}
+
+.card__text {
+    letter-spacing: 0.09px;
+    line-height: 1.6;
+    font-size: 0.8125rem;
+    font-weight: 400; /* Regular */
+    color: var(--gray-400);
+}
+
+.card__icon {
+    width: 64px;
+    height: 64px;
+    align-self: end;
+}
+
+
+.card--team-builder{
+    border-top: 4px solid var(--red);
+}
+
+.card--supervisor {
+    border-top: 4px solid var(--cyan);
+}
+
+.card--karma {
+    border-top: 4px solid var(--orange);
+}
+
+.card--calculator {
+    border-top: 4px solid var(--blue);
+}
+
+
+
+/* --- TABLET LAYOUT --- */
+@media (min-width: 768px) and (max-width: 1149px) {
+    .card-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 350px);
+        grid-template-rows: repeat(3, 250px);
+        gap: 2rem;
+        justify-content: center; /* Centers the whole grid on the screen */
+    }
+
+    .card--supervisor {
+        grid-column: 1 / span 2; /* Spans across both columns */
+        grid-row: 1;
+        justify-self: center;    /* Centers the card itself horizontally */
+    }
+
+    .card--team-builder {
+        grid-column: 1;
+        grid-row: 2;
+    }
+
+    .card--karma {
+        grid-column: 2;
+        grid-row: 2;
+    }
+
+    .card--calculator {
+        grid-column: 1 / span 2; /* Spans across both columns */
+        grid-row: 3;
+        justify-self: center;    /* Centers the card itself horizontally */
+    }
+}
+
+/* --- DESKTOP LAYOUT --- */
+@media (min-width: 1150px) {
+    .card-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 350px);
+        grid-template-rows: repeat(2, 250px);
+        gap: 2rem;
+        justify-content: center;
+    }
+
+    .card--supervisor {
+        grid-column: 1;
+        grid-row: 1 / span 2;
+        align-self: center; /* Vertical center alignment */
+        justify-self: auto; /* Reset tablet alignment */
+    }
+
+    .card--team-builder {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    .card--karma {
+        grid-column: 2;
+        grid-row: 2;
+    }
+
+    .card--calculator {
+        grid-column: 3;
+        grid-row: 1 / span 2;
+        align-self: center; /* Vertical center alignment */
+        justify-self: auto; /* Reset tablet alignment */
+    }
+}
