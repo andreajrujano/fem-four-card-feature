@@ -26,7 +26,6 @@
 }
 
 
-
 h1, h2, h3, h4, h5, h6 {
     font-weight: inherit;
 }
@@ -93,13 +92,11 @@ main {
     font-weight: 400; /* Regular */
 }
 
-
-
 .card-grid {
     display: grid;
     grid-template-columns: 1fr;
     gap: 2rem;
-    margin-top: 3.75rem
+    margin-top: 3.75rem;
 }
 
 .card {
@@ -110,15 +107,15 @@ main {
     background-color: var(--white);
     border-radius: 0.5rem;
     box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
-    max-height: 250px;
+    height: 15.625rem;
 }
 
 .card-header {
     flex-grow: 1;
     display: flex;
     flex-direction: column;
-    gap: 6px;
-    max-width: 250px;
+    gap: 0.375rem;
+    max-width: 15.625rem;
 }
 
 .card__title {
@@ -137,11 +134,10 @@ main {
 }
 
 .card__icon {
-    width: 64px;
-    height: 64px;
+    width: 4rem;
+    height: 4rem;
     align-self: end;
 }
-
 
 .card--team-builder{
     border-top: 4px solid var(--red);
@@ -160,13 +156,13 @@ main {
 }
 
 
-
 /* --- TABLET LAYOUT --- */
-@media (min-width: 768px) and (max-width: 1149px) {
+@media (min-width: 48rem) and (max-width: 83.124rem) {
+
     .card-grid {
         display: grid;
-        grid-template-columns: repeat(2, 350px);
-        grid-template-rows: repeat(3, 250px);
+        grid-template-columns: repeat(2, 20rem);
+        grid-template-rows: repeat(3, 15.625rem);
         gap: 2rem;
         justify-content: center; /* Centers the whole grid on the screen */
     }
@@ -195,11 +191,11 @@ main {
 }
 
 /* --- DESKTOP LAYOUT --- */
-@media (min-width: 1150px) {
+@media (min-width: 83.125rem) {
     .card-grid {
         display: grid;
-        grid-template-columns: repeat(3, 350px);
-        grid-template-rows: repeat(2, 250px);
+        grid-template-columns: repeat(3, 20rem);
+        grid-template-rows: repeat(2, 15.625rem);
         gap: 2rem;
         justify-content: center;
     }
